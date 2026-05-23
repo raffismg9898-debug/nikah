@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Undangan Pernikahan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Poppins,sans-serif;
+background:#F7F3EE;
+overflow-x:hidden;
+padding-bottom:120px;
+color:#444;
+}
+
+body:before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://www.transparenttextures.com/patterns/arabesque.png");
+opacity:.05;
+z-index:-1;
+}
+
+/* Opening */
+
+#opening{
+
+position:fixed;
+width:100%;
+height:100vh;
+display:flex;
+overflow:hidden;
+z-index:999;
+
+}
+
+.left,.right{
+
+width:50%;
+
+background:
+linear-gradient(#6F4B2D,#4B2F1D);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+transition:2s;
+
+}
+
+.symbol{
+
+font-size:100px;
+color:#D8B57A;
+
+}
+
+.open-left{
+
+transform:translateX(-100%);
+
+}
+
+.open-right{
+
+transform:translateX(100%);
+
+}
+
+.open-content{
+
+position:absolute;
+
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+text-align:center;
+
+color:white;
+
+width:90%;
+
+}
+
+.guest-box{
+
+margin:20px auto;
+padding:20px;
+
+max-width:300px;
+
+border-radius:20px;
+
+background:
+rgba(255,255,255,.1);
+
+backdrop-filter:blur(10px);
+
+}
+
+.guest-name{
+
+font-size:22px;
+font-weight:bold;
+
+margin-top:10px;
+
+}
+
+button{
+
+padding:15px 35px;
+
+border:none;
+
+border-radius:50px;
+
+background:#A27740;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+/* Hero */
+
+.hero{
+
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+
+linear-gradient(
+rgba(0,0,0,.4),
+rgba(0,0,0,.4)
+),
+
+url("https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200");
+
+background-size:cover;
+background-position:center;
+
+text-align:center;
+
+color:white;
+
+padding:20px;
+
+}
+
+.hero-box{
+
+padding:40px;
+
+background:
+rgba(255,255,255,.1);
+
+backdrop-filter:blur(15px);
+
+border-radius:30px;
+
+}
+
+.hero h1{
+
+font-family:Cinzel;
+font-size:50px;
+
+}
+
+/* Section */
+
+section{
+
+padding:80px 20px;
+
+opacity:0;
+transform:translateY(80px);
+
+transition:1s;
+
+}
+
+section.show{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+.title{
+
+text-align:center;
+
+font-size:35px;
+
+font-family:Cinzel;
+
+color:#A27740;
+
+margin-bottom:40px;
+
+}
+
+.card{
+
+max-width:1000px;
+
+margin:auto;
+
+padding:30px;
+
+background:white;
+
+border-radius:30px;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.08);
+
+line-height:1.8;
+
+}
+
+/* Couple */
+
+.couple{
+
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+
+}
+
+.person{
+
+width:250px;
+text-align:center;
+
+}
+
+.person img{
+
+width:180px;
+height:180px;
+
+border-radius:50%;
+
+border:8px solid #D8B57A;
+
+object-fit:cover;
+
+}
+
+/* Countdown */
+
+.count{
+
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+
+}
+
+.box{
+
+width:90px;
+height:90px;
+
+background:#A27740;
+color:white;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+border-radius:20px;
+
+}
+
+/* Event */
+
+.event{
+
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+
+}
+
+.event-box{
+
+width:250px;
+
+padding:25px;
+
+background:#F7F3EE;
+
+border-radius:20px;
+
+text-align:center;
+
+}
+
+/* Gallery */
+
+.gallery{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(150px,1fr));
+
+gap:15px;
+
+}
+
+.gallery img{
+
+width:100%;
+height:220px;
+
+border-radius:20px;
+
+object-fit:cover;
+
+}
+
+/* RSVP */
+
+.attendance{
+
+display:flex;
+justify-content:center;
+gap:20px;
+margin:20px 0;
+
+}
+
+.radio-card input{
+
+display:none;
+
+}
+
+.radio-card span{
+
+display:block;
+
+padding:15px 30px;
+
+border-radius:50px;
+
+border:2px solid #D8B57A;
+
+background:#F7F3EE;
+
+cursor:pointer;
+
+}
+
+.radio-card input:checked+span{
+
+background:#A27740;
+color:white;
+
+}
+
+input,textarea{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+background:#F7F3EE;
+
+border-radius:15px;
+
+margin-bottom:15px;
+
+}
+
+/* Bottom Nav */
+
+.nav{
+
+position:fixed;
+
+bottom:20px;
+left:50%;
+
+transform:translateX(-50%);
+
+display:flex;
+
+gap:20px;
+
+padding:15px;
+
+border-radius:50px;
+
+background:white;
+
+box-shadow:
+0 5px 20px rgba(0,0,0,.1);
+
+}
+
+.nav a{
+
+text-decoration:none;
+font-size:22px;
+
+}
+
+footer{
+
+padding:30px;
+text-align:center;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="opening">
+
+<div class="left">
+<div class="symbol">❖</div>
+</div>
+
+<div class="right">
+<div class="symbol">❖</div>
+</div>
+
+<div class="open-content">
+
+<p>Kepada Yth.</p>
+
+<div class="guest-box">
+
+Bapak/Ibu/Saudara/i
+
+<div class="guest-name">
+
+MANTAN
+
+</div>
+
+</div>
+
+<button onclick="buka()">
+
+Buka Undangan
+
+</button>
+
+</div>
+
+</div>
+
+
+<div class="hero">
+
+<div class="hero-box">
+
+<p>The Wedding Of</p>
+
+<h1>NGANU & Pasangan</h1>
+
+<p>15 Desember 2026</p>
+
+</div>
+
+</div>
+
+
+<section>
+
+<h2 class="title">Ucapan Pembuka</h2>
+
+<div class="card">
+
+<p style="text-align:center">
+
+بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيْمِ
+
+<br><br>
+
+Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami.
+
+<br><br>
+
+(QS Ar-Rum : 21)
+
+</p>
+
+</div>
+
+</section>
+
+
+<section id="mempelai">
+
+<h2 class="title">
+
+Mempelai
+
+</h2>
+
+<div class="card">
+
+<div class="couple">
+
+<div class="person">
+
+<img src="https://randomuser.me/api/portraits/men/32.jpg">
+
+<h3>Raffi</h3>
+
+<p>Putra Bapak ...</p>
+
+</div>
+
+<div class="person">
+
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+
+<h3>Pasangan</h3>
+
+<p>Putri Ibu ...</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section>
+
+<h2 class="title">Kisah Kami</h2>
+
+<div class="card">
+
+Awal pertemuan kami dimulai dari perkenalan sederhana yang berkembang menjadi perjalanan indah.
+
+</div>
+
+</section>
+
+
+<section>
+
+<h2 class="title">Detail Acara</h2>
+
+<div class="event">
+
+<div class="event-box">
+
+<h3>Akad</h3>
+📅 15 Desember 2026<br>
+🕘 09.00 WIB<br>
+📍 Lokasi Akad
+
+</div>
+
+<div class="event-box">
+
+<h3>Resepsi</h3>
+📅 15 Desember 2026<br>
+🕐13.00 WIB<br>
+📍 Lokasi Resepsi
+
+</div>
+
+</div>
+
+</section>
+
+
+<section>
+
+<h2 class="title">Hitung Mundur</h2>
+
+<div class="count">
+
+<div class="box"><h3 id="hari"></h3>Hari</div>
+<div class="box"><h3 id="jam"></h3>Jam</div>
+<div class="box"><h3 id="menit"></h3>Menit</div>
+<div class="box"><h3 id="detik"></h3>Detik</div>
+
+</div>
+
+</section>
+
+
+<section id="galeri">
+
+<h2 class="title">
+
+❖ Galeri Kami ❖
+
+</h2>
+
+<div class="gallery-masonry">
+
+<div class="gallery-item reveal">
+<img src="https://picsum.photos/400/600?1">
+</div>
+
+<div class="gallery-item reveal">
+<img src="https://picsum.photos/400/300?2">
+</div>
+
+<div class="gallery-item reveal">
+<img src="https://picsum.photos/400/700?3">
+</div>
+
+<div class="gallery-item reveal">
+<img src="https://picsum.photos/400/500?4">
+</div>
+
+<div class="gallery-item reveal">
+<img src="https://picsum.photos/400/300?5">
+</div>
+
+<div class="gallery-item reveal">
+<img src="https://picsum.photos/400/650?6">
+</div>
+
+<div class="gallery-item reveal">
+<img src="https://picsum.photos/400/450?7">
+</div>
+
+<div class="gallery-item reveal">
+<img src="https://picsum.photos/400/600?8">
+</div>
+
+</div>
+
+</section>
+<h2 class="title">Lokasi</h2>
+
+<div class="card">
+
+<p align="center">
+
+Jl Contoh No.123 Semarang
+
+</p>
+
+<br>
+
+<iframe
+src="https://maps.google.com/maps?q=Semarang&t=&z=13&output=embed"
+width="100%"
+height="300"
+style="border:none;border-radius:20px">
+</iframe>
+
+</div>
+
+</section>
+
+
+<section>
+
+<h2 class="title">
+
+Kehadiran & Ucapan
+
+</h2>
+
+<div class="card">
+
+<input id="nama"
+placeholder="Nama Anda">
+
+<div class="attendance">
+
+<label class="radio-card">
+
+<input
+type="radio"
+name="hadir"
+value="Hadir">
+
+<span>❤️ Hadir</span>
+
+</label>
+
+<label class="radio-card">
+
+<input
+type="radio"
+name="hadir"
+value="Tidak Hadir">
+
+<span>🌿 Tidak Hadir</span>
+
+</label>
+
+</div>
+
+<textarea
+id="ucapan"
+rows="5"
+placeholder="Tuliskan doa dan ucapan..."></textarea>
+
+<button onclick="kirimUcapan()">
+
+Kirim Ucapan
+
+</button>
+
+</div>
+
+</section>
+
+
+<footer>
+
+❀ Terima kasih atas doa dan kehadirannya ❀
+
+</footer>
+
+
+<script>
+
+/* GANTI NANTI */
+const scriptURL=
+"URL_GOOGLE_SCRIPT_DISINI";
+
+async function kirimUcapan(){
+
+let nama=
+document.getElementById("nama").value;
+
+let kehadiran=
+document.querySelector(
+'input[name="hadir"]:checked'
+)?.value;
+
+let ucapan=
+document.getElementById("ucapan").value;
+
+let data={
+nama,
+kehadiran,
+ucapan
+};
+
+if(!nama||!kehadiran){
+
+alert("Isi data terlebih dahulu");
+
+return;
+
+}
+
+try{
+
+await fetch(
+scriptURL,
+{
+method:"POST",
+body:JSON.stringify(data)
+}
+);
+
+alert("Ucapan berhasil dikirim ❤️");
+
+}catch{
+
+alert("Google Sheet belum disambungkan");
+
+}
+
+}
+
+function buka(){
+
+document.querySelector(".left")
+.classList.add("open-left");
+
+document.querySelector(".right")
+.classList.add("open-right");
+
+setTimeout(()=>{
+
+document.getElementById(
+"opening"
+).style.display="none";
+
+},2000);
+
+}
+
+let sections=
+document.querySelectorAll("section");
+
+window.addEventListener(
+"scroll",()=>{
+
+sections.forEach(sec=>{
+
+if(sec.getBoundingClientRect().top
+<window.innerHeight-100){
+
+sec.classList.add("show");
+
+}
+
+})
+
+})
+
+let date=
+new Date(
+"Dec 15,2026 00:00:00"
+).getTime();
+
+setInterval(()=>{
+
+let now=
+new Date().getTime();
+
+let gap=date-now;
+
+hari.innerHTML=
+Math.floor(gap/(1000*60*60*24));
+
+jam.innerHTML=
+Math.floor((gap%(1000*60*60*24))/(1000*60*60));
+
+menit.innerHTML=
+Math.floor((gap%(1000*60*60))/(1000*60));
+
+detik.innerHTML=
+Math.floor((gap%(1000*60))/1000);
+
+},1000);
+
+</script>
+
+</body>
+</html>
